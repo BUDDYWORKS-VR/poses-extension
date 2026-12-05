@@ -369,8 +369,18 @@ MonoBehaviour:
     saved: 0
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: PE/TiltAdjust/Value
-    remapTo: 
+  - nameOrPrefix: PE/TiltAdjust/ValueLR
+    remapTo:
+    internalParameter: 0
+    isPrefix: 0
+    syncType: 2
+    localOnly: 1
+    defaultValue: 0.5
+    saved: 0
+    hasExplicitDefaultValue: 0
+    m_overrideAnimatorDefaults: 0
+  - nameOrPrefix: PE/TiltAdjust/ValueFB
+    remapTo:
     internalParameter: 0
     isPrefix: 0
     syncType: 2
@@ -929,8 +939,8 @@ MonoBehaviour:
     saved: 1
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: PE/Favorite/TiltAdjust/Value_A
-    remapTo: 
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueLR_A
+    remapTo:
     internalParameter: 0
     isPrefix: 0
     syncType: 2
@@ -939,8 +949,8 @@ MonoBehaviour:
     saved: 1
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: PE/Favorite/TiltAdjust/Value_B
-    remapTo: 
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueLR_B
+    remapTo:
     internalParameter: 0
     isPrefix: 0
     syncType: 2
@@ -949,13 +959,43 @@ MonoBehaviour:
     saved: 1
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
-  - nameOrPrefix: PE/Favorite/TiltAdjust/Value_C
-    remapTo: 
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueLR_C
+    remapTo:
     internalParameter: 0
     isPrefix: 0
     syncType: 2
     localOnly: 1
     defaultValue: 0.6
+    saved: 1
+    hasExplicitDefaultValue: 0
+    m_overrideAnimatorDefaults: 0
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueFB_A
+    remapTo:
+    internalParameter: 0
+    isPrefix: 0
+    syncType: 2
+    localOnly: 1
+    defaultValue: 0.5
+    saved: 1
+    hasExplicitDefaultValue: 0
+    m_overrideAnimatorDefaults: 0
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueFB_B
+    remapTo:
+    internalParameter: 0
+    isPrefix: 0
+    syncType: 2
+    localOnly: 1
+    defaultValue: 0.5
+    saved: 1
+    hasExplicitDefaultValue: 0
+    m_overrideAnimatorDefaults: 0
+  - nameOrPrefix: PE/Favorite/TiltAdjust/ValueFB_C
+    remapTo:
+    internalParameter: 0
+    isPrefix: 0
+    syncType: 2
+    localOnly: 1
+    defaultValue: 0.5
     saved: 1
     hasExplicitDefaultValue: 0
     m_overrideAnimatorDefaults: 0
