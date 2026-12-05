@@ -157,6 +157,11 @@ namespace BUDDYWORKS.PosesExtension
                 return false;
             }
 
+            // The alignment clip and the posebank share one PE/Float timeline in the
+            // Custom Posebank blend tree, so they need the same length or pose i and its
+            // alignment drift apart.
+            bool timingChanged = SyncClipTiming(sourceClip, targetClip);
+
             // Check if RootQ curves actually exist in the source
             bool sourceHasRootQ = AnimationClipUtility.HasRootQCurves(sourceClip);
 
@@ -164,10 +169,10 @@ namespace BUDDYWORKS.PosesExtension
             if (AnimationClipUtility.AreRootQCurvesIdentical(sourceClip, targetClip))
             {
                 Debug.Log($"[PosesExtension] (RootQ Apply) RootQ data for '{targetClip.name}' already matches '{sourceClip.name}'. Skipping.");
-                return false;
+                return timingChanged;
             }
 
-            bool modified = false;
+            bool modified = timingChanged;
 
             // If source has no RootQ, remove it from target if present
             if (!sourceHasRootQ)
@@ -190,6 +195,36 @@ namespace BUDDYWORKS.PosesExtension
             }
             
             return modified;
+        }
+
+        private static bool SyncClipTiming(AnimationClip source, AnimationClip target)
+        {
+            bool changed = false;
+
+            if (!Mathf.Approximately(target.frameRate, source.frameRate))
+            {
+                target.frameRate = source.frameRate;
+                changed = true;
+            }
+
+            AnimationClipSettings sourceSettings = AnimationUtility.GetAnimationClipSettings(source);
+            AnimationClipSettings targetSettings = AnimationUtility.GetAnimationClipSettings(target);
+            if (!Mathf.Approximately(targetSettings.startTime, sourceSettings.startTime)
+                || !Mathf.Approximately(targetSettings.stopTime, sourceSettings.stopTime))
+            {
+                targetSettings.startTime = sourceSettings.startTime;
+                targetSettings.stopTime = sourceSettings.stopTime;
+                AnimationUtility.SetAnimationClipSettings(target, targetSettings);
+                changed = true;
+            }
+
+            if (changed)
+            {
+                EditorUtility.SetDirty(target);
+                Debug.Log($"[PosesExtension] (RootQ Apply) Matched timing of '{target.name}' to '{source.name}'.");
+            }
+
+            return changed;
         }
     }
 }
